@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Microsoft Store Locale Redirect
 // @namespace    https://apps.microsoft.com/
-// @version      2.7.0
+// @version      2.7.1
 // @description  Sends Microsoft Store pages to the language and country you pick from 21 curated locales — a path segment on microsoft.com, hl/gl on apps.microsoft.com — keeping the choice in a cookie so both subdomains share it, redirecting without adding history entries, and clearing an invalid value instead of looping on it. On your wishlist it adds sort and filters with remembered settings, a shareable link and a 'Learn more' panel. On game pages it adds GG.deals and PCGamingWiki buttons.
 // @author       g31w0fw0rld
 // @license      MIT
@@ -796,7 +796,7 @@
     const ORD_ATTR = 'data-mswl-ord';
     const TOOLBAR_ID = 'mswl-toolbar';
     const STYLES_ID = 'mswl-styles';
-    const SCRIPT_VERSION = '2.7.0'; // sincronizar con @version
+    const SCRIPT_VERSION = '2.7.1'; // sincronizar con @version
     const SETTINGS_KEY = 'mswl-settings';
     const SORTS = ['added', 'name', 'price', 'discount'];
     const SORT_LABELS = { added: t.added, name: t.name, price: t.price, discount: t.discount };
@@ -1731,6 +1731,22 @@
                 white-space: nowrap;
                 text-decoration: none; cursor: pointer; color: #fff;
                 transition: background .15s ease;
+            }
+            /* En móvil el ancho calcado sobra: el botón de la tienda ocupa toda la
+               columna, así que copiarlo dejaba los dos enlaces uno debajo del otro
+               y una banda de dos filas donde cabía una. Aquí se suelta el ancho
+               —min-width y width, que si no el max-content vuelve a mandar— y se
+               reparten la fila a mitades con flex: 1 1 0.
+               El width: 100% de la fila no es adorno: esta banda es un flex item de
+               .app-info, una columna centrada que NO estira a sus hijos, así que sin
+               él la fila mide lo que midan los botones y repartir a mitades no
+               reparte nada. Verificado en la ficha real (DevTools: la fila pasa a
+               343 px, el ancho de la columna). */
+            @media (max-width: 640px) {
+                #${LINKS_ID} { width: 100%; }
+                #${LINKS_ID} .mswl-btn {
+                    flex: 1 1 0; width: auto; min-width: 0;
+                }
             }
             #${LINKS_ID} .mswl-btn:hover { text-decoration: none; color: #fff; }
             #${LINKS_ID} .mswl-ico { width: 16px; height: 16px; object-fit: contain; flex: 0 0 auto; }
