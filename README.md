@@ -6,9 +6,17 @@ Tampermonkey userscript that redirects the Microsoft Store to your country/langu
 
 *Wishlist: sort, direction, "only discounted", "remember", copy link, the redirect locale selector with its Apply button, and "Learn more". / Lista de deseos: orden, dirección, "solo con descuento", "recordar", copiar enlace, el selector de locale de redirección con su botón Aplicar, y "Saber más".*
 
+<img src="docs/screenshot-wishlist-mobile.png" width="375" alt="The same wishlist toolbar at phone width, stacked into rows">
+
+*The same toolbar on a phone: it stacks into rows above the list, with the locale selector and its Apply button on their own line. / La misma barra en un móvil: se apila en renglones sobre la lista, con el selector de locale y su botón Apply en su propia línea.*
+
 ![The GG.deals and PCGamingWiki buttons on a Microsoft Store game page](docs/screenshot-game-page.png)
 
 *Game page: the GG.deals and PCGamingWiki buttons, in their own band between the store's action button and the age-rating box, and the same size as it. / Ficha de juego: los botones de GG.deals y PCGamingWiki, en su propia banda entre el botón de acción de la tienda y la caja de clasificación por edades, y del mismo tamaño que él.*
+
+<img src="docs/screenshot-game-page-mobile.png" width="375" alt="The two buttons split in half across the width of a phone screen">
+
+*And on a phone they split the width in half, each taking a side, below the store's own Share button. / Y en un móvil se reparten el ancho a mitades, cada uno con su lado, bajo el propio botón Share de la tienda.*
 
 ## English
 
