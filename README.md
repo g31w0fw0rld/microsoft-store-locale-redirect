@@ -34,7 +34,7 @@ Userscript that redirects the Microsoft Store to your country/language and adds 
 - **It redirects two different ways, because the two sites work differently.** On `microsoft.com` the locale is a path segment, so the script rewrites `/en-us/` in the URL; on `apps.microsoft.com` it is a query, so the script sets `hl` and `gl` instead.
 - **The preference lives in a cookie on `.microsoft.com`,** not in `localStorage`. The wishlist and the app pages sit on different subdomains and do not share `localStorage`, but they do share the cookie — that is the only way one choice can govern both.
 - The redirect uses a **replace, not a new navigation**, so it leaves no extra history entry and the Back button behaves normally instead of bouncing you forward again.
-- A stale or malformed saved locale is **detected and cleared** rather than used, which is what stops a bad value from redirecting in a loop.
+- A stale or malformed saved locale is **detected and cleared** rather than used, which is what stops a bad value from redirecting in a loop. And if the store sends the page back to another locale right after a redirect, the script **does not insist for a few seconds** and leaves a warning in the console instead, so a page that does not accept that locale cannot get stuck reloading either.
 - **Apply** saves your choice and redirects right away, wishlist included.
 
 **Wishlist**
@@ -71,7 +71,7 @@ Userscript that redirects the Microsoft Store to your country/language and adds 
 - **Redirige de dos formas distintas, porque los dos sitios funcionan distinto.** En `microsoft.com` el locale es un segmento de la ruta, así que el script reescribe el `/es-mx/` de la URL; en `apps.microsoft.com` es una query, así que en su lugar fija `hl` y `gl`.
 - **La preferencia vive en una cookie de `.microsoft.com`,** no en `localStorage`. La lista de deseos y las fichas de app están en subdominios distintos y no comparten `localStorage`, pero sí comparten la cookie — es la única forma de que una sola elección gobierne las dos.
 - La redirección usa un **reemplazo, no una navegación nueva**, así que no deja una entrada extra en el historial y el botón Atrás se comporta con normalidad en vez de devolverte hacia delante.
-- Un locale guardado obsoleto o mal formado se **detecta y se borra** en vez de usarse, que es lo que evita que un valor malo redirija en bucle.
+- Un locale guardado obsoleto o mal formado se **detecta y se borra** en vez de usarse, que es lo que evita que un valor malo redirija en bucle. Y si la tienda devuelve la página a otro locale justo después de redirigir, el script **no insiste durante unos segundos** y deja un aviso en la consola, así que una página que no acepte ese locale tampoco se queda recargándose sin fin.
 - **Aplicar** guarda tu elección y redirige al momento, lista de deseos incluida.
 
 **Lista de deseos**
